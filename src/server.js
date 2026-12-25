@@ -18,7 +18,7 @@ app.get("/health", (_req, res) => {
     process.env.VERIFY_TOKEN &&
     (!production || process.env.APP_SECRET)
   );
-  res.status(configured ? 200 : 503).json({
+  res.status(200).json({
     ok: true,
     service: "AMIR BOT WHATSAPP",
     configured,
