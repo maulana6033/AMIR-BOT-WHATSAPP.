@@ -55,3 +55,27 @@ Optional:
 - If a credential is exposed, revoke/rotate it in the provider dashboard.
 - Production webhook POST requests are rejected unless `APP_SECRET` is configured and the Meta signature is valid.
 - This starter does not include a persistent database, admin dashboard, group moderation, or durable message queue.
+
+
+## Cloudflare Workers deployment
+
+A Cloudflare Workers version is available in `worker.js` and is deployed as:
+
+- Worker: `amir-bot-whatsapp`
+- Endpoint: https://amir-bot-whatsapp.amirmaulana603.workers.dev
+- Health check: `/health`
+- Meta webhook: `/webhook`
+
+Configure these values as Worker secrets in Cloudflare (never commit them to GitHub):
+
+- `WHATSAPP_TOKEN`
+- `PHONE_NUMBER_ID`
+- `APP_SECRET`
+- `VERIFY_TOKEN` (already stored in Cloudflare; use the matching value in Meta webhook settings)
+
+Optional AI feature:
+- `OPENAI_API_KEY`
+
+The Worker currently responds to `.menu`, `.ping`, `.info`, `.waktu`, `.hitung`, and optional `.ai` / `.translate`. It is deployed, but it will not process real WhatsApp messages until the Meta WhatsApp Cloud API credentials and webhook subscription are configured.
+
+Cloudflare Workers Free currently includes up to 100,000 requests per day, subject to CPU and other plan limits. See [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
