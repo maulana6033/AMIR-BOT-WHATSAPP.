@@ -2,7 +2,7 @@ const enc=new TextEncoder();
 const recent=new Map();
 const reply=async(env,to,body)=>{
  if(!env.WHATSAPP_TOKEN||!env.PHONE_NUMBER_ID)return;
- const r=await fetch("https://graph.facebook.com/"+(env.GRAPH_API_VERSION||"v22.0")+"/"+env.PHONE_NUMBER_ID+"/messages",{method:"POST",headers:{Authorization:"Bearer "+env.WHATSAPP_TOKEN,"content-type":"application/json"},body:JSON.stringify({messaging_product:"whatsapp",to,type:"text",text:{preview_url:false,body:String(body).slice(0,4000)}})});
+ const r=await fetch("https://graph.facebook.com/"+(env.GRAPH_API_VERSION||"v27.0")+"/"+env.PHONE_NUMBER_ID+"/messages",{method:"POST",headers:{Authorization:"Bearer "+env.WHATSAPP_TOKEN,"content-type":"application/json"},body:JSON.stringify({messaging_product:"whatsapp",to,type:"text",text:{preview_url:false,body:String(body).slice(0,4000)}})});
  if(!r.ok)console.error("WhatsApp API",r.status,await r.text());
 };
 const menu="🤖 AMIR BOT\n.menu — menu perintah\n.ping — tes bot\n.info — info bot\n.hitung 10*5 — kalkulator\n.ai pertanyaan — AI opsional\n.translate teks — terjemahan AI opsional\n.waktu — waktu Jakarta\n\nKirim .menu kapan saja.";
